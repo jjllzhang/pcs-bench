@@ -11,8 +11,8 @@ Measurements of ERA using the [anonymous artifact provided with the paper](https
 
 ## Measurement Methodology
 
-- **Sampling**: 1 warmup followed by 3 measured samples; `Commit`, `Open`, and `Verify` timings are **arithmetic means**.
-- **Timing Scope**: `Setup` (parameter/encoding precomputation) is reported separately ahead of `Commit`. `Open` measures the evaluation-opening proof generation phase. `Prover` is `Commit + Open` (mean) computed at full precision prior to rounding.
+- **Sampling**: 1 warmup followed by 3 measured samples; `Commit`, `Open`, `Prover`, `Verify`, and `Proof` are **medians** across the 3 measured runs, and all 3 per-run raw measurements are recorded in [`era.csv`](era.csv) (`*_run1`, `*_run2`, `*_run3`).
+- **Timing Scope**: `Setup` (parameter/encoding precomputation) is reported separately ahead of `Commit`. `Open` measures the evaluation-opening proof generation phase. `Prover` is the median of each sample's `Commit + Open` sum, so it may differ slightly from the sum of the displayed `Commit` and `Open` medians.
 - **Proof Size**: Reported in KiB (`1 KiB = 1024 bytes`) rounded to 3 decimal places; **excludes** the commitment (fixed at 32 bytes in every configuration).
 - **Verification**: All measured samples passed verification. `Peak RSS` is process peak resident memory in GiB.
 
@@ -22,12 +22,12 @@ Measurements of ERA using the [anonymous artifact provided with the paper](https
 
 | k | Setup (s) | Commit (s) | Open (s) | Prover (s) | Verify (ms) | Proof (KiB) | Peak RSS (GiB) |
 |---:|---:|---:|---:|---:|---:|---:|---:|
-| 20 | 0.967 | 0.115 | 0.144 | 0.259 | 61.429 | 2662.914 | 0.56 |
-| 22 | 0.968 | 0.231 | 0.364 | 0.596 | 71.602 | 3916.820 | 1.28 |
-| 24 | 0.970 | 0.787 | 1.256 | 2.043 | 104.658 | 8932.633 | 4.13 |
-| 26 | 0.968 | 2.895 | 4.415 | 7.309 | 251.375 | 28996.664 | 15.03 |
-| 28 | 4.500 | 15.458 | 16.617 | 32.075 | 1167.638 | 39591.195 | 58.80 |
-| 30 | 4.506 | 59.970 | 65.636 | 125.606 | 1337.658 | 59174.289 | 231.73 |
+| 20 | 0.967 | 0.114 | 0.144 | 0.258 | 61.503 | 2662.914 | 0.56 |
+| 22 | 0.968 | 0.232 | 0.364 | 0.593 | 71.663 | 3916.820 | 1.28 |
+| 24 | 0.970 | 0.791 | 1.255 | 2.047 | 104.516 | 8932.633 | 4.13 |
+| 26 | 0.968 | 2.888 | 4.336 | 7.224 | 249.022 | 28996.664 | 15.03 |
+| 28 | 4.500 | 15.458 | 16.537 | 32.018 | 1171.556 | 39591.195 | 58.80 |
+| 30 | 4.506 | 59.809 | 65.731 | 125.540 | 1335.004 | 59174.289 | 231.73 |
 
 ## Scheme-Specific Parameters & Notes
 

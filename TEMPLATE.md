@@ -12,7 +12,7 @@ Measurements of [<Implementation Name>](<repo-url>) for `k` (number of multiline
 
 ## Measurement Methodology
 
-- **Sampling**: Warmup + measured runs; specify **median** or **arithmetic mean**.
+- **Sampling**: Warmup + 3 measured runs; primary CSV columns and Markdown summary tables report the **median** across the 3 measured runs (`Prover` is the median of each run's `Commit + Open` sum). Raw per-run measurements are appended to `<scheme>.csv` as `*_run1`, `*_run2`, `*_run3`.
 - **Timing Scope**: State what `Setup` / `Trim` / `Commit` / `Open` / `Prover` / `Verify` include or exclude.
 - **Proof Size**: Reported in KiB (`1 KiB = 1024 bytes`) rounded to 3 decimal places; state whether it **includes** or **excludes** the commitment.
 - **Verification & Missing Values**: Confirm all measured samples passed verification; `—` denotes an unmeasured metric.
